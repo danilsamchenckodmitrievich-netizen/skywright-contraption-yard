@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skywright — Contraption Yard | physics sandbox</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #1d2b3a; font-family: system-ui, sans-serif; }
+  #app { display: flex; flex-direction: column; height: 100%; }
+  #topbar {
+    display: flex; align-items: center; gap: 5px; padding: 5px 8px;
+    background: #22384e; color: #eaf2f8; flex: 0 0 auto; flex-wrap: nowrap; overflow: hidden;
+  }
+  #topbar .title { font-weight: 800; font-size: 14px; margin-right: 6px; white-space: nowrap; }
+  #topbar button {
+    border: 1px solid #4a6b8a; background: #2f4d68; color: #eaf2f8;
+    border-radius: 6px; padding: 5px 7px; font-size: 11px; cursor: pointer; white-space: nowrap; flex: 0 0 auto;
+  }
+  #topbar button:hover { background: #3d6484; }
+  #topbar button.active { background: #e8b23a; color: #22303e; border-color: #e8b23a; font-weight: 700; }
+  #topbar .sliders { display: flex; gap: 10px; align-items: center; margin-left: 4px; font-size: 11px; }
+  #topbar .sliders label { display: flex; gap: 4px; align-items: center; white-space: nowrap; }
+  #topbar .sliders input { width: 64px; }
+  #topbar .score { margin-left: auto; font-weight: 800; font-size: 13px; color: #ffe66d; white-space: nowrap; }
+  #main { display: flex; flex: 1 1 auto; min-height: 0; }
+  #toolbar {
+    flex: 0 0 74px; background: #22384e; padding: 6px 5px;
+    display: flex; flex-direction: column; gap: 4px; overflow: hidden;
+  }
+  #toolbar .tool-btn {
+    height: 36px; border: 1px solid #4a6b8a; background: #2f4d68; color: #eaf2f8;
+    border-radius: 6px; font-size: 12px; cursor: pointer; padding: 0 2px;
+  }
+  #toolbar .tool-btn:hover { background: #3d6484; }
+  #toolbar .tool-btn.active { background: #e8b23a; color: #22303e; border-color: #e8b23a; font-weight: 700; }
+  #stage { position: relative; flex: 1 1 auto; min-width: 0; }
+  #game-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  #hint {
+    position: absolute; left: 8px; bottom: 8px; background: rgba(20,40,20,0.78);
+    color: #fff; font-size: 12px; padding: 5px 10px; border-radius: 6px;
+    max-width: 640px; pointer-events: none;
+  }
+  #help {
+    position: absolute; right: 12px; top: 12px; width: 300px; background: rgba(255,255,255,0.96);
+    color: #22303e; border-radius: 10px; padding: 14px 16px; font-size: 13px;
+    line-height: 1.5; box-shadow: 0 6px 24px rgba(0,0,0,0.35); z-index: 5;
+  }
+  #help.hidden { display: none; }
+  #help h2 { font-size: 15px; margin-bottom: 6px; }
+  #help b { color: #2b6cb0; }
+  #help-close { margin-top: 10px; padding: 5px 12px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="topbar"></div>
+  <div id="main">
+    <div id="toolbar"></div>
+    <div id="stage">
+      <canvas id="game-canvas"></canvas>
+      <div id="hint"></div>
+      <div id="help" class="hidden">
+        <h2>How to play Skywright</h2>
+        <p><b>Build:</b> pick a tool on the left. Drag to lay planks and ropes; click to drop crates, wheels, balls, balloons, rockets and pins. Parts snap to red pins.</p>
+        <p><b>Grab:</b> drag any part, even mid-flight. <b>Blast:</b> click to explode. <b>Erase:</b> click a part to remove only that part.</p>
+        <p><b>Modes:</b> Free Build is pure sandbox. Tower Topple: knock 6 crates off the platform (+10 each, +50 bonus) — swing the pendulum ball. Gap Crossing: drive a wheel to the red flag (+100). Sky High: lift a crate, plank or wheel 300&nbsp;px up (+50); a lone ball does not count.</p>
+        <p><b>Keys:</b> Space play/pause, ← → drive wheels, R reset, C clear, M sound, H help, 1–9, 0, E tools. Wind and gravity sliders are up top.</p>
+        <button id="help-close">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
